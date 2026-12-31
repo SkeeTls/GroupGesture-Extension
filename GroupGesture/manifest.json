@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "GroupGesture — жесты мышью",
+  "version": "2.4.1",
+  "description": "Настраиваемые жесты правой кнопкой мыши для вкладок, групп и навигации.",
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "Новая вкладка в текущей группе"
+  },
+  "commands": {
+    "_execute_action": {
+      "description": "Новая вкладка в текущей группе"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "shared.js",
+        "gesture.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "permissions": [
+    "storage",
+    "tabs",
+    "webNavigation"
+  ],
+  "options_page": "options.html",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
